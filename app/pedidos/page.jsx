@@ -23,6 +23,14 @@ export default function Pedidos(){
         buscarPedidos()
     },[])
 
+
+    async function alterarStatus(id, status) {
+        await axios.put(`http://localhost:8080/pedidos/${id}/status?status=${status}`)
+
+        buscarPedidos()
+    }
+
+
     return(
 
         <div className="min-h-screen bg-gray-100 p-8">
@@ -34,7 +42,7 @@ export default function Pedidos(){
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            { Array.isArray(pedidos) && pedidos.map((pedido)=>(
+            { pedidos.map((pedido)=>(
                 <div key={pedido.id}
                 className="bg-white rounded-xl shadow-lg p-6"
                 >
@@ -62,14 +70,37 @@ export default function Pedidos(){
                             </div>
                         ))}
 
+                <div className="flex gap-2 mt-4">
+
+                <button
+                    onClick={()=> alterarStatus(pedido.id, "PREPARANDO")}
+                    className="bg-blue-500 text-white px-3 pt-2 rounded"
+                    >
+                        Preparar
+                    </button>
+
+                    <button
+                    onClick={()=> alterarStatus(pedido.id, "ENTREGUE")}
+                    className="bg-green-500 text-white px-3 pt-2 rounded"
+                    >
+                        
+                    Entregue
+                    </button>
+                </div>
+
                     </div>
 
 
                 </div>
 
+                
+
             ))}
 
             </div>
+
+
+            
 
         </div>
     )
